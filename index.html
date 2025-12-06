@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio - Rafael Silva Fernandes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #000000;
+            --secondary-color: #ffffff;
+            --accent-color: #f8f9fa;
+            --success-color: #28a745;
+            --error-color: #dc3545;
+        }
+       
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--primary-color);
+            background-color: var(--secondary-color);
+            padding-top: 56px; /* Espaço para a navbar fixa */
+        }
+       
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+       
+        .navbar-brand {
+            font-weight: bold;
+        }
+       
+        .hero-section {
+            background-color: var(--accent-color);
+            padding: 100px 0;
+            margin-bottom: 50px;
+        }
+       
+        .section-title {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+       
+        .card {
+            border: 1px solid #e0e0e0;
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+       
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+       
+        .card-header {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+       
+        .content-section {
+            display: none;
+            padding: 50px 0;
+            min-height: 80vh;
+        }
+       
+        .active-section {
+            display: block;
+        }
+       
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+       
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            background-color: #333;
+        }
+       
+        .back-to-top.visible {
+            opacity: 1;
+        }
+       
+        footer {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+       
+        .card-img-top {
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #e0e0e0;
+        }
+       
+        .soft-skill-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-left: 4px solid var(--primary-color);
+            background-color: var(--accent-color);
+            transition: transform 0.3s;
+        }
+       
+        .soft-skill-item:hover {
+            transform: translateX(5px);
+        }
+       
+        .soft-skill-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+       
+        .btn-voltar-inicio {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            padding: 10px 20px;
+            margin-top: 20px;
+            transition: background-color 0.3s;
+        }
+       
+        .btn-voltar-inicio:hover {
+            background-color: #333;
+            color: white;
+        }
+       
+        /* Estilos específicos do formulário de contato */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+       
+        .contact-form .form-label {
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+       
+        .contact-form .form-control {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            margin-bottom: 20px;
+        }
+       
+        .contact-form .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(0, 0, 0, 0.1);
+            outline: none;
+        }
+       
+        .contact-form .form-control.is-invalid {
+            border-color: var(--error-color);
+        }
+       
+        .contact-form .form-control.is-valid {
+            border-color: var(--success-color);
+        }
+       
+        .invalid-feedback {
+            display: none;
+            color: var(--error-color);
+            font-size: 0.875rem;
+            margin-top: 5px;
+        }
+       
+        .form-control.is-invalid ~ .invalid-feedback {
+            display: block;
+        }
+       
+        .btn-submit {
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: background-color 0.3s, transform 0.3s;
+            width: 100%;
+            font-size: 1.1rem;
+        }
+       
+        .btn-submit:hover {
+            background-color: #333;
+            transform: translateY(-2px);
+        }
+       
+        .btn-submit:disabled {
+            background-color: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+       
+        .btn-submit .spinner-border {
+            width: 1rem;
+            height: 1rem;
+            margin-right: 8px;
+        }
+       
+        .contact-info {
+            background-color: var(--accent-color);
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+        }
+       
+        .contact-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+       
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+       
+        .contact-info i {
+            color: var(--primary-color);
+            margin-right: 10px;
+            width: 20px;
+        }
+       
+        /* Modal de confirmação */
+        .modal-success {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+       
+        .modal-success.active {
+            opacity: 1;
+            visibility: visible;
+        }
+       
+        .modal-content {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transform: translateY(-20px);
+            transition: transform 0.3s;
+        }
+       
+        .modal-success.active .modal-content {
+            transform: translateY(0);
+        }
+       
+        .modal-icon {
+            font-size: 4rem;
+            color: var(--success-color);
+            margin-bottom: 20px;
+        }
+       
+        .modal-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+       
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0;
+            }
+           
+            .contact-form {
+                padding: 20px;
+            }
+           
+            .btn-submit {
+                padding: 10px 20px;
+            }
+        }
+       
+        @media (max-width: 576px) {
+            .hero-section {
+                padding: 40px 0;
+            }
+           
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+       
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+       
+        .content-section.active-section {
+            animation: fadeIn 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Rafael Silva Fernandes</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="home">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-section="contato">Contato</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+ 
+    <!-- Hero Section -->
+    <section class="hero-section text-center" id="home">
+        <div class="container">
+            <h1 class="display-4 mb-4">Portfólio Acadêmico</h1>
+            <p class="lead">Conteúdos aprendidos durante o Ensino Médio</p>
+        </div>
+    </section>
+ 
+    <!-- Áreas do Conhecimento -->
+    <section class="container mb-5">
+        <h2 class="section-title text-center">Áreas do Conhecimento</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-header">Ciências da Natureza</div>
+                    <div class="card-body">
+                        <p class="card-text">Sustentabilidade, energia limpa, saúde e bem-estar.</p>
+                        <button class="btn btn-dark" data-section="ciencias-natureza">Ver Conteúdo</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-header">Linguagens</div>
+                    <div class="card-body">
+                        <p class="card-text">Comunicação digital, arte e expressão, leitura e escrita.</p>
+                        <button class="btn btn-dark" data-section="linguagens">Ver Conteúdo</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-header">TI</div>
+                    <div class="card-body">
+                        <p class="card-text">Segurança digital, programação básica, redes de computadores.</p>
+                        <button class="btn btn-dark" data-section="ti">Ver Conteúdo</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-header">Ciências Humanas</div>
+                    <div class="card-body">
+                        <p class="card-text">Cidadania, diversidade cultural, direitos humanos.</p>
+                        <button class="btn btn-dark" data-section="ciencias-humanas">Ver Conteúdo</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-header">Matemática</div>
+                    <div class="card-body">
+                        <p class="card-text">Educação financeira, estatística, geometria no cotidiano.</p>
+                        <button class="btn btn-dark" data-section="matematica">Ver Conteúdo</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 text-center">
+                    <div class="card-header">Soft Skills</div>
+                    <div class="card-body">
+                        <p class="card-text">Minhas habilidades interpessoais e competências comportamentais.</p>
+                        <button class="btn btn-dark" data-section="soft-skills">Ver Conteúdo</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <!-- Conteúdo das Áreas -->
+   
+    <!-- Ciências da Natureza -->
+    <section class="content-section container" id="ciencias-natureza">
+        <h2 class="section-title">Ciências da Natureza</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1536939459926-301728717817?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Sustentabilidade">
+                    <div class="card-header">Sustentabilidade</div>
+                    <div class="card-body">
+                        <p class="card-text">A sustentabilidade busca garantir que os recursos naturais como água, solo, ar e florestas continuem existindo para as futuras gerações. Isso significa usar o que a natureza oferece sem destruir ou esgotar.</p>
+                        <p class="card-text">Inclui atitudes como separar o lixo para reciclagem, economizar água no banho, reduzir o uso de plástico, optar por produtos reutilizáveis, usar transporte coletivo e apoiar iniciativas ambientais. A ideia é equilibrar o desenvolvimento humano com a preservação do planeta, evitando desmatamento, poluição e desperdícios.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Energia Limpa">
+                    <div class="card-header">Energia limpa</div>
+                    <div class="card-body">
+                        <p class="card-text">É a energia produzida a partir de fontes renováveis, ou seja, que se regeneram naturalmente: sol, vento, água, biomassa e até o calor da Terra (geotérmica).</p>
+                        <p class="card-text">Elas substituem fontes poluentes como petróleo e carvão, reduzindo gases responsáveis pelo efeito estufa. Por exemplo, placas solares em casas, turbinas eólicas nos litorais e usinas hidrelétricas. A energia limpa ajuda no combate ao aquecimento global e torna o consumo mais sustentável.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Saúde e Bem-estar">
+                    <div class="card-header">Saúde e bem-estar</div>
+                    <div class="card-body">
+                        <p class="card-text">Esse tema envolve o cuidado integral com corpo e mente. Inclui práticas como alimentação equilibrada, atividade física regular, sono de qualidade, controle do estresse e acompanhamento médico quando necessário.</p>
+                        <p class="card-text">Além disso, envolve hábitos como beber água, manter uma rotina organizada, evitar vícios e cultivar relações saudáveis. O conjunto dessas ações melhora a qualidade de vida, reduz doenças e favorece o bem-estar emocional.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center">
+            <button class="btn btn-voltar-inicio" data-section="home">Voltar ao Início</button>
+        </div>
+    </section>
+ 
+    <!-- Linguagens -->
+    <section class="content-section container" id="linguagens">
+        <h2 class="section-title">Linguagens</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Comunicação Digital">
+                    <div class="card-header">Comunicação digital</div>
+                    <div class="card-body">
+                        <p class="card-text">É a troca de informações usando tecnologias como redes sociais, chats, e-mails e aplicativos.</p>
+                        <p class="card-text">Como é muito rápida e atinge muitas pessoas, exige responsabilidade: checar informações antes de repassar, evitar fake news, respeitar opiniões e não praticar cyberbullying. A comunicação digital influencia comportamentos, modos de falar e até a forma como construímos nossas relações hoje.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Arte e Expressão">
+                    <div class="card-header">Arte e expressão</div>
+                    <div class="card-body">
+                        <p class="card-text">A arte é um meio de comunicar sentimentos, ideias, histórias e críticas sociais de maneira criativa. Pode aparecer na música, pintura, grafite, dança, fotografia, cinema, moda, poesia e mais.</p>
+                        <p class="card-text">Ela expressa identidades, cultura e vivências - especialmente nas periferias, onde o grafite, o rap e o passinho são formas de resistência e valorização cultural. A arte ajuda a questionar injustiças, provocar reflexão e construir sentidos.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Leitura e Escrita">
+                    <div class="card-header">Leitura e escrita</div>
+                    <div class="card-body">
+                        <p class="card-text">São habilidades essenciais para compreender o mundo e expressar pensamentos. Ler amplia vocabulário, melhora a interpretação e desenvolve senso crítico, permitindo entender notícias, textos e situações do cotidiano.</p>
+                        <p class="card-text">Escrever bem ajuda a argumentar, convencer, registrar ideias e participar de debates. Quem lê e escreve com frequência se comunica melhor em todas as áreas da vida.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center">
+            <button class="btn btn-voltar-inicio" data-section="home">Voltar ao Início</button>
+        </div>
+    </section>
+ 
+    <!-- TI -->
+    <section class="content-section container" id="ti">
+        <h2 class="section-title">TI</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Segurança Digital">
+                    <div class="card-header">Segurança digital</div>
+                    <div class="card-body">
+                        <p class="card-text">É o conjunto de práticas que protege dados pessoais, senhas, arquivos e informações na internet. Isso inclui criar senhas fortes, usar autenticação em dois fatores, evitar clicar em links suspeitos e instalar antivírus.</p>
+                        <p class="card-text">Também envolve reconhecer golpes virtuais, como mensagens falsas, phishing e vazamento de dados. A segurança digital garante privacidade e impede que criminosos usem informações indevidamente.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Programação">
+                    <div class="card-header">Programação básica</div>
+                    <div class="card-body">
+                        <p class="card-text">A programação é a linguagem que faz computadores, aplicativos e sites funcionarem. Aprender o básico significa entender comandos, lógica e resolver problemas por meio de códigos.</p>
+                        <p class="card-text">Isso desenvolve o raciocínio lógico e a criatividade, além de abrir portas para áreas como tecnologia, robótica e desenvolvimento de jogos.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Redes de Computadores">
+                    <div class="card-header">Redes de computadores</div>
+                    <div class="card-body">
+                        <p class="card-text">São estruturas que conectam diferentes dispositivos - como celulares, computadores e servidores - permitindo a troca de informações.</p>
+                        <p class="card-text">Graças às redes, conseguimos usar Wi-Fi, acessar a internet, enviar mensagens e usar plataformas de streaming. Elas são essenciais para o funcionamento da comunicação moderna e do mundo digital.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center">
+            <button class="btn btn-voltar-inicio" data-section="home">Voltar ao Início</button>
+        </div>
+    </section>
+ 
+    <!-- Ciências Humanas -->
+    <section class="content-section container" id="ciencias-humanas">
+        <h2 class="section-title">Ciências Humanas</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Cidadania">
+                    <div class="card-header">Cidadania</div>
+                    <div class="card-body">
+                        <p class="card-text">É o exercício dos direitos e deveres que cada pessoa tem na sociedade. Envolve votar, participar de decisões coletivas, respeitar o espaço público, cumprir as leis e lutar por melhorias sociais.</p>
+                        <p class="card-text">Ser cidadão é ter consciência de que cada ação individual afeta o coletivo.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1511735111819-9a3f7709049c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Diversidade Cultural">
+                    <div class="card-header">Diversidade cultural</div>
+                    <div class="card-body">
+                        <p class="card-text">Refere-se às diferenças de hábitos, línguas, roupas, religiões, músicas, danças e tradições de cada povo ou grupo.</p>
+                        <p class="card-text">Valorizar a diversidade significa combater preconceitos, respeitar identidades e reconhecer que essas diferenças tornam a sociedade mais rica e plural. É aprender a conviver e compreender outras culturas.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1585409677983-0f6c41ca9c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Direitos Humanos">
+                    <div class="card-header">Direitos humanos</div>
+                    <div class="card-body">
+                        <p class="card-text">São princípios que garantem dignidade a todas as pessoas: direito à vida, liberdade de expressão, saúde, educação, igualdade, moradia e segurança.</p>
+                        <p class="card-text">Esses direitos são universais e devem ser respeitados em qualquer situação, independentemente de classe social, raça, gênero ou religião.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center">
+            <button class="btn btn-voltar-inicio" data-section="home">Voltar ao Início</button>
+        </div>
+    </section>
+ 
+    <!-- Matemática -->
+    <section class="content-section container" id="matematica">
+        <h2 class="section-title">Matemática</h2>
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Educação Financeira">
+                    <div class="card-header">Educação financeira</div>
+                    <div class="card-body">
+                        <p class="card-text">Ensina a lidar bem com dinheiro: planejar gastos, evitar dívidas, poupar, investir e fazer escolhas conscientes. Ajuda a criar objetivos - como comprar algo, montar um negócio ou economizar para o futuro - e a entender como funcionam juros, cartões e empréstimos.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Estatística">
+                    <div class="card-header">Estatística</div>
+                    <div class="card-body">
+                        <p class="card-text">Estuda formas de coletar, organizar e analisar dados para interpretar situações reais. É usada em pesquisas, gráficos, resultados esportivos, estudos de saúde e até previsão do tempo. A estatística ajuda a tomar decisões baseadas em informações concretas.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Geometria">
+                    <div class="card-header">Geometria no cotidiano</div>
+                    <div class="card-body">
+                        <p class="card-text">A geometria aparece nas construções, ruas, móveis, embalagens e objetos ao nosso redor.</p>
+                        <p class="card-text">Entender formas, ângulos, medidas e volumes ajuda a resolver problemas práticos - como calcular áreas, planejar espaços, montar objetos ou compreender mapas além de desenvolver o pensamento espacial.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center">
+            <button class="btn btn-voltar-inicio" data-section="home">Voltar ao Início</button>
+        </div>
+    </section>
+ 
+    <!-- Soft Skills -->
+    <section class="content-section container" id="soft-skills">
+        <h2 class="section-title">Soft Skills</h2>
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="soft-skill-item">
+                    <h4>Organização</h4>
+                    <p>Desenvolvi habilidades de organização através do planejamento e execução de projetos acadêmicos, mantendo cronogramas e prazos. Essa competência me permite gerenciar múltiplas tarefas de forma eficiente, priorizando atividades e otimizando processos para alcançar melhores resultados.</p>
+                </div>
+               
+                <div class="soft-skill-item">
+                    <h4>Criatividade</h4>
+                    <p>Minha criatividade se manifesta na capacidade de encontrar soluções inovadoras para desafios complexos, pensar fora da caixa e abordar problemas sob diferentes perspectivas. Essa habilidade foi desenvolvida através de projetos interdisciplinares e resolução de problemas em contextos variados.</p>
+                </div>
+               
+                <div class="soft-skill-item">
+                    <h4>Comunicação</h4>
+                    <p>Desenvolvi fortes habilidades de comunicação através de apresentações em grupo, debates em sala de aula e trabalhos colaborativos. Consigo expressar ideias de forma clara e objetiva, tanto verbalmente quanto por escrito, adaptando minha comunicação ao público e contexto.</p>
+                </div>
+               
+                <div class="soft-skill-item">
+                    <h4>Constância</h4>
+                    <p>Minha constância se reflete na capacidade de manter o foco e a dedicação em projetos de longo prazo, mesmo diante de desafios. Desenvolvi essa habilidade através do acompanhamento contínuo dos estudos e comprometimento com metas estabelecidas, demonstrando perseverança e disciplina.</p>
+                </div>
+               
+                <div class="soft-skill-item">
+                    <h4>Resiliência</h4>
+                    <p>A resiliência me permite enfrentar adversidades e aprender com os erros, transformando desafios em oportunidades de crescimento. Desenvolvi essa competência ao lidar com dificuldades acadêmicas e pessoais, mantendo uma atitude positiva e capacidade de adaptação às mudanças.</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center">
+            <button class="btn btn-voltar-inicio" data-section="home">Voltar ao Início</button>
+        </div>
+    </section>
+ 
+    <!-- Contato -->
+    <section class="content-section container" id="contato">
+        <h2 class="section-title">Contato</h2>
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <!-- Modal de sucesso -->
+                <div class="modal-success" id="successModal">
+                    <div class="modal-content">
+                        <div class="modal-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Mensagem Enviada!</h3>
+                        <p>Sua mensagem foi enviada com sucesso. Entrarei em contato em breve.</p>
+                        <button class="btn btn-dark mt-3" id="closeModal">OK</button>
+                    </div>
+                </div>
+               
+                <div class="contact-form">
+                    <form id="form-contato" novalidate>
+                        <div class="mb-3">
+                            <label for="nome" class="form-label">Nome Completo *</label>
+                            <input type="text" class="form-control" id="nome" required>
+                            <div class="invalid-feedback">Por favor, insira seu nome completo.</div>
+                        </div>
+                       
+                        <div class="mb-3">
+                            <label for="email" class="form-label">E-mail *</label>
+                            <input type="email" class="form-control" id="email" required>
+                            <div class="invalid-feedback">Por favor, insira um e-mail válido.</div>
+                        </div>
+                       
+                        <div class="mb-3">
+                            <label for="assunto" class="form-label">Assunto *</label>
+                            <input type="text" class="form-control" id="assunto" required>
+                            <div class="invalid-feedback">Por favor, insira o assunto da mensagem.</div>
+                        </div>
+                       
+                        <div class="mb-3">
+                            <label for="mensagem" class="form-label">Mensagem *</label>
+                            <textarea class="form-control" id="mensagem" rows="5" required></textarea>
+                            <div class="invalid-feedback">Por favor, insira sua mensagem.</div>
+                        </div>
+                       
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            <span id="submitText">Enviar Mensagem</span>
+                            <span id="submitSpinner" class="spinner-border spinner-border-sm" role="status" aria-hidden="true" style="display: none;"></span>
+                        </button>
+                    </form>
+                </div>
+               
+                <div class="contact-info text-center">
+                    <h4>Outras formas de contato</h4>
+                    <p><i class="fas fa-envelope"></i> rafael.silva.fernandes@exemplo.com</p>
+                    <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                    <p><i class="fas fa-map-marker-alt"></i> São Paulo, SP</p>
+                    <p class="mt-3"><i class="fas fa-clock"></i> Disponível para oportunidades acadêmicas e profissionais</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-4">
+            <button class="btn btn-voltar-inicio" data-section="home">Voltar ao Início</button>
+        </div>
+    </section>
+ 
+    <!-- Botão Voltar ao Topo -->
+    <button class="back-to-top" id="backToTop">↑</button>
+ 
+    <!-- Footer -->
+    <footer class="text-center">
+        <div class="container">
+            <p>&copy; 2025 Rafael Silva Fernandes. Todos os direitos reservados.</p>
+            <p class="mt-2">
+                <a href="#" data-section="home" class="text-white text-decoration-none me-3">Início</a> |
+                <a href="#" data-section="contato" class="text-white text-decoration-none ms-3">Contato</a>
+            </p>
+        </div>
+    </footer>
+ 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navegação entre seções
+        document.querySelectorAll('.nav-link, .btn[data-section], .text-white[data-section]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+               
+                // Remove a classe active de todos os links da navbar
+                document.querySelectorAll('.nav-link').forEach(item => {
+                    item.classList.remove('active');
+                });
+               
+                // Adiciona a classe active ao link clicado
+                if (this.classList.contains('nav-link')) {
+                    this.classList.add('active');
+                }
+               
+                // Oculta todas as seções de conteúdo
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active-section');
+                });
+               
+                // Mostra a seção correspondente
+                const targetSection = this.getAttribute('data-section');
+                if (targetSection === 'home') {
+                    // Mostra a home e oculta outras seções
+                    document.getElementById('home').style.display = 'block';
+                    document.querySelector('.hero-section').scrollIntoView({ behavior: 'smooth' });
+                   
+                    // Oculta todas as sections de conteúdo
+                    document.querySelectorAll('.content-section').forEach(section => {
+                        section.style.display = 'none';
+                    });
+                } else {
+                    // Oculta a home
+                    document.getElementById('home').style.display = 'none';
+                   
+                    // Mostra a seção alvo
+                    const targetElement = document.getElementById(targetSection);
+                    if (targetElement) {
+                        targetElement.style.display = 'block';
+                        targetElement.classList.add('active-section');
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                }
+            });
+        });
+ 
+        // Botão Voltar ao Topo
+        const backToTopButton = document.getElementById('backToTop');
+       
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+       
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+ 
+        // Formulário de contato melhorado
+        const formContato = document.getElementById('form-contato');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitText = document.getElementById('submitText');
+        const submitSpinner = document.getElementById('submitSpinner');
+        const successModal = document.getElementById('successModal');
+        const closeModalBtn = document.getElementById('closeModal');
+       
+        // Validação em tempo real
+        formContato.querySelectorAll('.form-control').forEach(input => {
+            input.addEventListener('input', function() {
+                if (this.checkValidity()) {
+                    this.classList.remove('is-invalid');
+                    this.classList.add('is-valid');
+                } else {
+                    this.classList.remove('is-valid');
+                }
+            });
+           
+            input.addEventListener('blur', function() {
+                if (!this.checkValidity()) {
+                    this.classList.add('is-invalid');
+                }
+            });
+        });
+ 
+        // Envio do formulário
+        formContato.addEventListener('submit', async function(e) {
+            e.preventDefault();
+           
+            // Validação do formulário
+            let isValid = true;
+            const requiredFields = formContato.querySelectorAll('[required]');
+           
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('is-invalid');
+                    isValid = false;
+                } else if (field.type === 'email') {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(field.value)) {
+                        field.classList.add('is-invalid');
+                        isValid = false;
+                    }
+                }
+            });
+           
+            if (!isValid) {
+                // Scroll para o primeiro campo inválido
+                const firstInvalid = formContato.querySelector('.is-invalid');
+                if (firstInvalid) {
+                    firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    firstInvalid.focus();
+                }
+                return;
+            }
+           
+            // Mostrar loading
+            submitText.textContent = 'Enviando...';
+            submitSpinner.style.display = 'inline-block';
+            submitBtn.disabled = true;
+           
+            // Simular envio (substituir por fetch() para envio real)
+            try {
+                await new Promise(resolve => setTimeout(resolve, 1500));
+               
+                // Aqui você faria o fetch para o backend
+                // Exemplo:
+                // const response = await fetch('/api/contato', {
+                //     method: 'POST',
+                //     headers: { 'Content-Type': 'application/json' },
+                //     body: JSON.stringify({
+                //         nome: document.getElementById('nome').value,
+                //         email: document.getElementById('email').value,
+                //         assunto: document.getElementById('assunto').value,
+                //         mensagem: document.getElementById('mensagem').value
+                //     })
+                // });
+               
+                // if (response.ok) {
+                    // Mostrar modal de sucesso
+                    successModal.classList.add('active');
+                   
+                    // Resetar formulário
+                    formContato.reset();
+                   
+                    // Remover classes de validação
+                    formContato.querySelectorAll('.form-control').forEach(input => {
+                        input.classList.remove('is-valid', 'is-invalid');
+                    });
+                // } else {
+                //     throw new Error('Falha no envio');
+                // }
+               
+            } catch (error) {
+                alert('Erro ao enviar mensagem. Tente novamente.');
+                console.error('Erro:', error);
+            } finally {
+                // Restaurar botão
+                submitText.textContent = 'Enviar Mensagem';
+                submitSpinner.style.display = 'none';
+                submitBtn.disabled = false;
+            }
+        });
+       
+        // Fechar modal de sucesso
+        closeModalBtn.addEventListener('click', function() {
+            successModal.classList.remove('active');
+        });
+       
+        // Fechar modal clicando fora
+        successModal.addEventListener('click', function(e) {
+            if (e.target === successModal) {
+                successModal.classList.remove('active');
+            }
+        });
+       
+        // Fechar modal com ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && successModal.classList.contains('active')) {
+                successModal.classList.remove('active');
+            }
+        });
+       
+        // Auto-salvamento do formulário (opcional)
+        function salvarRascunho() {
+            const dados = {
+                nome: document.getElementById('nome').value,
+                email: document.getElementById('email').value,
+                assunto: document.getElementById('assunto').value,
+                mensagem: document.getElementById('mensagem').value
+            };
+            localStorage.setItem('formContatoRascunho', JSON.stringify(dados));
+        }
+       
+        function carregarRascunho() {
+            const dados = localStorage.getItem('formContatoRascunho');
+            if (dados) {
+                const parsed = JSON.parse(dados);
+                document.getElementById('nome').value = parsed.nome || '';
+                document.getElementById('email').value = parsed.email || '';
+                document.getElementById('assunto').value = parsed.assunto || '';
+                document.getElementById('mensagem').value = parsed.mensagem || '';
+            }
+        }
+       
+        // Carregar rascunho ao iniciar
+        window.addEventListener('DOMContentLoaded', carregarRascunho);
+       
+        // Salvar rascunho enquanto digita
+        formContato.addEventListener('input', salvarRascunho);
+       
+        // Limpar rascunho após envio bem-sucedido
+        formContato.addEventListener('submit', function() {
+            localStorage.removeItem('formContatoRascunho');
+        });
+    </script>
+</body>
+</html>
